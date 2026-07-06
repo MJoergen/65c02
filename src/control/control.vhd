@@ -48,7 +48,7 @@ architecture structural of control is
    constant ADDR_PC : t_ctl := B"0_00_00_000_0_0_00_0000_000000_0_000_0001_0000000_000_000_0";
 
    signal ir  : std_logic_vector(7 downto 0);   -- Instruction register
-   signal cnt : std_logic_vector(2 downto 0);   -- Cycle counter
+   signal cnt : std_logic_vector(2 downto 0) := (others => '0');   -- Cycle counter
 
    signal microcode_addr_s : std_logic_vector(10 downto 0);
    signal microcode_data_s : t_ctl;

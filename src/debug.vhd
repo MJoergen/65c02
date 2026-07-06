@@ -146,7 +146,7 @@ architecture simulation of debug is
     ); -- constant C_ADDR_MODE_TO_LENGTH : nat_vector_type(0 to 15) := (
 
   -- Used to check for loop (jump to same instruction)
-  signal last_pc : std_logic_vector(15 downto 0);
+  signal last_pc : std_logic_vector(15 downto 0) := (others => '0');
 
   signal clk_cnt : natural;
   signal irq_last : std_logic;
