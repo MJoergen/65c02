@@ -4,6 +4,7 @@ library ieee;
 
 library std;
   use std.textio.all;
+  use std.env.all;
 
 library work;
   use work.fmt.fmt;
@@ -345,9 +346,11 @@ begin
               report "Invalid instruction " & to_hstring(invalid_i)
               severity failure;
 
-            assert last_pc /= addr_i
-              report "Infinite loop detected"
-              severity failure;
+            if last_pc = addr_i then
+            -- Infinite loop detected. This is interpreted as a successful end of test
+              report "Test finished";
+              stop;
+            end if;
             last_pc              <= addr_i;
           end if;
 
