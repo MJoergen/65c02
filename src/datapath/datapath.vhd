@@ -397,8 +397,8 @@ begin
 
    addr_o <= addr;
    data_o <= data;
-   wren_o <= wren and not wait_i and ce_i;
-   rden_o <= mem and not wren and ce_i;
+   wren_o <= wren and not wait_i;
+   rden_o <= mem and not wren;
    sri_o  <= sr(2); -- IRQ mask
 
 end architecture structural;
